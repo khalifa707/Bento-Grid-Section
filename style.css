@@ -1,0 +1,157 @@
+/* ============================================================================
+   CSS RESET LAYER
+   ============================================================================ */
+@layer reset {
+    /**
+     * Universal box-sizing reset
+     * Ensures all elements use border-box sizing for predictable layouts
+     */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    /**
+     * Prevent text size adjustments on mobile devices
+     * Maintains consistent typography across different devices
+     * Reference: https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/
+     */
+    html {
+        -moz-text-size-adjust: none;
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
+    }
+
+    /**
+     * Remove default margins from common elements
+     * Creates a clean slate for custom spacing
+     */
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    figure,
+    blockquote,
+    dl,
+    dd {
+        margin: 0;
+    }
+
+    /**
+     * Reset list styles for elements with list role
+     * Ensures accessibility while removing default styling
+     * Reference: https://www.scottohara.me/blog/2019/01/12/lists-and-safari.html
+     */
+    [role="list"] {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /**
+     * Base body styles
+     * Sets minimum height and readable line spacing
+     */
+    body {
+        min-block-size: 100vh;  /* Ensures body takes full viewport height */
+        line-height: 1.6;       /* Improves text readability */
+    }
+
+    /**
+     * Tighter line height for headings and form elements
+     * Improves visual hierarchy and form appearance
+     */
+    h1,
+    h2,
+    h3,
+    button,
+    input,
+    label {
+        line-height: 1.1;
+    }
+
+    /**
+     * Modern text wrapping for better typography
+     * - balance: Prevents orphaned words in headings
+     * - pretty: Improves line breaks in body text
+     */
+    h1,
+    h2,
+    h3,
+    h4 {
+        text-wrap: balance;
+    }
+
+    p,
+    li {
+        text-wrap: pretty;
+    }
+
+    /**
+     * Responsive images and pictures
+     * Prevents overflow and maintains aspect ratios
+     */
+    img,
+    picture {
+        max-inline-size: 100%;  /* Responsive width */
+        display: block;         /* Removes inline spacing issues */
+    }
+
+    /**
+     * Form elements inherit font styles
+     * Ensures consistent typography across all form controls
+     */
+    input,
+    button,
+    textarea,
+    select {
+        font: inherit;
+    }
+}
+
+/* ============================================================================
+   BASE LAYER - DESIGN TOKENS & TYPOGRAPHY
+   ============================================================================ */
+@layer root {
+    /* Premitives */
+    :root {
+        /* Mode 1 */
+        /* color */
+        --colors-black: #2c2c2c;
+        --colors-energy-green: #00ffa6;
+        --colors-green: #1fa293;
+        --colors-peach: #ffa480;
+        --colors-purple: #9a28cd;
+        --colors-skin: #ffd3d2;
+        --colors-white: #f7f7f7;
+        --colors-yellow: #ffe42c;
+        /* number */
+        --scale-scale-1: 0.25rem;
+        --scale-scale-2: 0.5rem;
+        --scale-scale-3: 1rem;
+        --scale-scale-4: 1.5rem;
+        --scale-scale-5: 2rem;
+        --scale-scale-6: 2.5rem;
+        --scale-scale-7: 3rem;
+        --scale-scale-8: 3.5rem;
+        --scale-scale-9: 4rem;
+        --scale-scale-10: 4.5rem;
+        --spacing-spacing-1: 0.25rem;
+        --spacing-spacing-2: 0.5rem;
+        --spacing-spacing-3: 1rem;
+        --spacing-spacing-4: 1.5rem;
+        --spacing-spacing-5: 2rem;
+        --spacing-spacing-6: 2.5rem;
+        --spacing-spacing-7: 3rem;
+        --spacing-spacing-8: 3.5rem;
+        --spacing-spacing-9: 4rem;
+        --spacing-spacing-10: 4.5rem;
+        /* string */
+        --font-family-font-family: GT Walsheim Pro;
+        --font-weight-font-weight: Medium;
+        --font-weight-font-weight-2: Regular;
+    }
+}
